@@ -709,7 +709,9 @@ function bindText(){
 }
 
 function renderServices(){
-  const svcs=S.main.services||[];
+  const saved=S.main.services||[];
+  const norm=x=>String(x||'').trim().toLowerCase().replace(/\s+/g,' ');
+  const svcs=SUGGESTED.map(([cat,name])=>{const f=saved.find(x=>x.cat===cat&&norm(x.name)===norm(name));return {id:(f&&f.id)||name,cat,name,price:f?f.price:'',desc:f?f.desc:''};});
   $('#svcGrid').innerHTML=CATS.map(c=>{
     const list=svcs.filter(s=>s.cat===c.id);
     return `<div class="svc-card"><h3><span class="svc-ico">${c.icon}</span>${c.label}</h3>
@@ -844,7 +846,7 @@ function renderReviews(){
 }
 $('#rvMore').onclick=()=>{rvShown+=6;renderReviews();};
 function openRvForm(){
-  const svcs=(S.main.services||[]).map(s=>s.name);
+  const svcs=SUGGESTED.map(x=>x[1]);
   let rating=5;
   $('#rvBody').innerHTML=`<h3 id="rvTitle">Write a review</h3><p class="hint" style="margin-bottom:16px">Thank you for sharing! Your review will appear after it's checked.</p>
     <form id="rvF" novalidate>
